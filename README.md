@@ -1,5 +1,11 @@
 # R-HDLO
 
+**Routing Hoses and Tubing Using Learned Predictive Dynamics for Hollow Deformable Linear Objects**
+
+[Project page](https://routing-hose.github.io/) ·
+[Paper](https://routing-hose.github.io/assets/paper/r-hdlo.pdf) ·
+[Citation](#citation)
+
 <p align="center">
   <img src="docs/media/teaser.webp" width="720" alt="R-HDLO plans hose routes around pegs with a learned multi-physics dynamics model">
 </p>
@@ -229,3 +235,17 @@ Units and conventions:
   0.12 m. `rhdlo.data.action_vector` encodes them.
 
 `scripts/predict.py` wraps the same API for NPZ inputs.
+
+## Citation
+
+```bibtex
+@misc{yoo2026rhdlo,
+  title     = {R-HDLO: Routing Hoses and Tubing Using Learned Predictive Dynamics
+               for Hollow Deformable Linear Objects},
+  author    = {Yoo, Uksang and Gowda, Shamak and Jain, Nikhil and Kim, Daehwa and
+               Jin, Shutong and Chen, Ziyang and Dinkel, Holly and Shirai, Yuki and
+               Jha, Devesh and Hauser, Kris and Goldberg, Ken},
+  note      = {Manuscript},
+  year      = {2026}
+}
+```
