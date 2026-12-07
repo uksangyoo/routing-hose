@@ -1,0 +1,6 @@
+{
+  "S1": {"bend": 0.01, "damping": 0.004, "friction": 0.4},
+  "V2S2": {"bend": 0.015, "damping": 0.06, "friction": 1.2},
+  "V2S3": {"bend": 0.008, "damping": 0.03, "friction": 0.4},
+  "V2S4": {"bend": 0.015, "damping": 0.06, "friction": 0.4}
+}

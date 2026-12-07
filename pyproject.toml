@@ -1,0 +1,27 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rhdlo"
+version = "1.0.0"
+description = "R-HDLO: multi-physics learned dynamics and MPPI routing for hollow deformable linear objects"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=2.0",
+    "torch>=2.9",
+]
+
+[project.optional-dependencies]
+# Simulated routing: Newton AVBD execution (pinned commit) on NVIDIA Warp.
+sim = [
+    "warp-lang==1.16.0",
+    "newton @ git+https://github.com/newton-physics/newton.git@8f66d506d096f5534e1bbbd1c69e5c839587550d",
+]
+# Downloading and packing the large training corpus.
+data = ["huggingface_hub>=0.30"]
+test = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["rhdlo*"]

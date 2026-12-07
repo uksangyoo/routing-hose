@@ -1,0 +1,88 @@
+{
+  "task": "configs/tasks/G4.json",
+  "phases": 30,
+  "samples": 1024,
+  "iterations": 3,
+  "temperature": 0.025,
+  "structured_transports": true,
+  "grasp_ends": true,
+  "endpoint_finishing_horizon": {
+    "routing": 2,
+    "finishing": 1,
+    "require_self_crossing": true
+  },
+  "planning_objective": {
+    "weight": 0.5,
+    "endpoint_weight": 0.25
+  },
+  "peg_subgoals": {
+    "frontier_weight": 2.0,
+    "retention_weight": 4.0,
+    "global_weight": 0.35
+  },
+  "geometry_refinement_cap": {
+    "maximum_m": 0.09,
+    "fine_m": 0.006,
+    "medium_m": 0.015
+  },
+  "horizon_objective": {
+    "discount": 0.7,
+    "terminal_weight": 0.25,
+    "crossing_contact": {
+      "hard_m": 0.005,
+      "soft_from_m": 0.001,
+      "weight": 2.0,
+      "require_over_above": true
+    }
+  },
+  "feasibility_options": {
+    "pair_tautness": 0.9,
+    "fixture_tautness": 0.9
+  },
+  "geometric_guidance": {
+    "tangent_scale_m": 0.02,
+    "crossing_weight": 1.0,
+    "height_weight": 2.0,
+    "reversed_weight": 4.0,
+    "reversed_margin_m": 0.004,
+    "stack_gate": true
+  },
+  "topology_proposals": {
+    "quota": 0.25,
+    "refill_draw_factor": 8,
+    "family_elites": 1,
+    "families": {
+      "crossing_lay": {
+        "weight": 1.0
+      },
+      "crossing_clear": {
+        "weight": 1.0
+      },
+      "loop_wrap": {
+        "weight": 0.65
+      },
+      "loop_over_peg": {
+        "weight": 0.35
+      }
+    },
+    "gating": {
+      "loop_activation_radius_m": 0.15,
+      "under_tol_m": 0.025,
+      "pegs_done_slack": 0,
+      "lay_reach_m": 0.18
+    }
+  },
+  "latent_refinement": {
+    "steps": 80,
+    "lr": 0.05,
+    "anchor_weight": 0.1,
+    "max_context": 24,
+    "tracking_error_limit_m": 0.015
+  },
+  "rollout_chunk_size": 128,
+  "execution": {
+    "iterations": 64,
+    "substeps": 64,
+    "release_limit": true
+  }
+}
