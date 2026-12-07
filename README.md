@@ -1,5 +1,9 @@
 # R-HDLO
 
+<p align="center">
+  <img src="docs/media/teaser.webp" width="720" alt="R-HDLO plans hose routes around pegs with a learned multi-physics dynamics model">
+</p>
+
 Code for *R-HDLO*: a multi-physics learned dynamics model for hollow deformable linear
 objects (hoses and tubing), with test-time latent inference, and MPPI routing of a hose
 around pegs.
@@ -13,6 +17,18 @@ around pegs.
 - An MPPI planner routes the hose to a target shape on a peg board. It replans after
   every executed action and refits `z` as interactions accumulate. Simulated execution
   uses Newton AVBD.
+
+### Routing real hoses
+
+<p align="center">
+  <img src="docs/media/real-thin.webp" width="720" alt="Routing a thin hose: MPPI forecasts colored by cost, then the executed motion on the robot">
+</p>
+<p align="center"><em>Thin hose: sampled MPPI forecasts, colored by cost, and the executed action.</em></p>
+
+<p align="center">
+  <img src="docs/media/real-corrugated.webp" width="900" alt="Routing a corrugated hose: model forecasts next to the robot executing them">
+</p>
+<p align="center"><em>Corrugated hose: model forecasts next to the robot executing them.</em></p>
 
 ## Repository layout
 
@@ -36,6 +52,7 @@ scripts/
   fetch_corpus.py         download and pack the large training corpus
   train_large.py          large-corpus training
   predict.py              command-line inference on your own interactions
+docs/media/             README animations
 configs/
   tasks/G1-G4.json        peg boards, target shapes, start distributions
   routing/G1-G4.json      planner settings per goal
@@ -160,6 +177,11 @@ Simulation is deterministic for a fixed batch of trials. Batched GPU inference c
 move results slightly when the set of trials or checkpoints in one run changes.
 
 ## Training
+
+<p align="center">
+  <img src="docs/media/simulators.webp" width="720" alt="Training interactions in the four simulators: AVBD, XPBD, PhysX and FEM">
+</p>
+<p align="center"><em>Training interactions from the four simulators.</em></p>
 
 Multi-physics model on the four-simulator corpus. This takes a few minutes on one GPU
 after preparation.
